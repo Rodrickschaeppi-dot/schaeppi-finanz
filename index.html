@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schäppi Finanz &amp; Immobilien</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 <style>
 /* Layout: helle, warme Seite mit dunkelblauer Schrift. Oben ein gerahmtes Titelbild mit grossem Schriftzug darunter, danach Bilder und Zahlen, die beim Scrollen einfahren. Bewusst nur ein (helles) Farbschema. */
 :root{
   --bg:#f7f8f9; --panel:#eceef1; --ink:#1d2126; --muted:#59606a; --line:#d7dade; --gold:#1a4fd6; --goldfill:#2563ff; --blue:#68717d;
-  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --display:"Newsreader", Georgia, "Times New Roman", serif; --x:"Archivo", "Helvetica Neue", Arial, sans-serif;
   --body:"IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
   color-scheme:light;
 }
@@ -366,6 +366,80 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
   html{scroll-behavior:auto}
   .hero .bgimg,.marquee div,.rv.in,.clip.in,.clip.in img,.clip.in svg{animation:none!important}
 }
+
+/* Auffrischung: Serifenschrift des Logos, Frage-Einstieg, persoenlicher Abschnitt */
+h1,h2,h3,.statement,.stats b{font-stretch:100%!important;font-variant-numeric:lining-nums}
+h1,h2{font-weight:500!important;letter-spacing:-.018em!important}
+h1{font-size:clamp(2.6rem,5.6vw,4.7rem)!important;line-height:1.04!important}
+h3{font-weight:500}
+.lt{font-family:var(--display)}
+.face text{font:600 20px var(--body);letter-spacing:.03em}
+.hero h1 .rot{display:block;color:var(--gold);min-height:1.1em}
+.hero h1 .rot span{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+.hero h1 .rot span.out{opacity:0;transform:translateY(.25em)}
+.hero p{font-size:1.15rem!important;max-width:44ch!important}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.ask h2{margin-bottom:10px}
+.asklist{display:flex;flex-direction:column;margin-top:30px;border-top:1px solid var(--line)}
+.asklist button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(1.25rem,2.2vw,1.6rem);color:var(--muted);transition:color .2s,padding .25s}
+.asklist button::before{content:"";flex:none;width:0;height:10px;background:var(--goldfill);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:width .25s}
+.asklist button:hover{color:var(--ink)}
+.asklist button[aria-selected="true"]{color:var(--ink)}
+.asklist button[aria-selected="true"]::before{width:30px}
+.asklist button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.askout{padding-top:8px;min-height:420px}
+.askout .fig{font-family:var(--display);font-weight:500;font-size:clamp(4rem,10vw,7.5rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.askout .fig small{font-family:var(--body);font-size:.2em;letter-spacing:.08em;color:var(--gold);margin-right:.5em;font-weight:500}
+.askout .sub{color:var(--gold);font-size:1rem;margin:14px 0 26px}
+.askout p.txt{font-size:1.1rem;max-width:40ch;margin:0}.askout .pill{margin-top:32px}
+.askout [role=tabpanel]{animation:askin .45s ease both}
+@keyframes askin{from{opacity:.0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#person{padding:110px 0 40px}
+.person{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.portrait{aspect-ratio:4/5;background:var(--panel);overflow:hidden;position:relative;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,44px 100%,0 calc(100% - 44px));display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.person p{font-size:1.15rem;max-width:52ch;margin:22px 0 0}
+.person .reach{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.person .reach a{color:var(--ink);font-family:var(--display);font-size:1.4rem;text-decoration:none;border-bottom:2px solid var(--goldfill)}
+.person .reach span{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+@media (max-width:860px){.ask{grid-template-columns:1fr}.askout{min-height:0}.person{grid-template-columns:1fr}.portrait{max-width:260px}#person{padding-top:70px}}
+@media (prefers-reduced-motion:reduce){.askout [role=tabpanel]{animation:none}.hero h1 .rot span{transition:none}}
+
+/* Mehrere Seiten: pro Menuepunkt wird nur der passende Bereich gezeigt */
+html.js [data-pg]{display:none}
+html.js[data-page="start"] [data-pg="start"],html.js[data-page="versicherung"] [data-pg="versicherung"],html.js[data-page="treuhand"] [data-pg="treuhand"],html.js[data-page="immobilien"] [data-pg="immobilien"],html.js[data-page="preise"] [data-pg="preise"],html.js[data-page="dokumente"] [data-pg="dokumente"],html.js[data-page="kontakt"] [data-pg="kontakt"]{display:block}
+html.js[data-page="rechtliches"] [data-pg="rechtliches"]{display:grid}
+html.js main section[data-pg]:not(#bereiche):not(#einstieg){margin-top:0;padding-top:170px;padding-bottom:120px;min-height:calc(100vh - 70px)}
+html.js #preise,html.js #dokumente,html.js #kontakt{clip-path:none}
+html.js #treuhand{clip-path:none}
+html.js #bereiche{padding-bottom:130px}
+html.js #rechtliches{padding-top:190px;min-height:calc(100vh - 70px);align-content:start}
+html.js{scroll-behavior:auto}
+nav a[aria-current="page"]{opacity:1;color:var(--gold);box-shadow:0 2px 0 var(--goldfill);padding-bottom:3px}
+@media (max-width:860px){
+  .nav{flex-wrap:wrap;row-gap:8px}
+  nav{display:flex!important;order:3;width:100%;gap:16px;font-size:.66rem;letter-spacing:.08em;overflow-x:auto;padding:8px 2px 4px;border-top:1px solid var(--line);scrollbar-width:none;white-space:nowrap}
+  nav::-webkit-scrollbar{display:none}
+  .hero{padding-top:128px}
+  html.js main section[data-pg]:not(#bereiche):not(#einstieg){padding-top:170px;padding-bottom:90px}
+}
+@media (max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}table{min-width:0}td.p{white-space:normal;padding-left:14px}}
+.endcta{position:relative;z-index:9;background:#2563ff;color:#fff;padding:64px 0}
+html.js .endcta{display:none}
+html.js[data-page="versicherung"] .endcta,html.js[data-page="treuhand"] .endcta,html.js[data-page="immobilien"] .endcta,html.js[data-page="preise"] .endcta{display:block}
+.endcta .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px 60px;flex-wrap:wrap}
+.endcta h2{font-size:clamp(1.9rem,3.6vw,2.8rem)!important;color:#fff}
+.endcta p{margin:10px 0 0;color:#e3ebff}
+.endacts{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap}
+.endcta .pill{margin-top:0;background:#1d2126;color:#fff}
+.endlink{color:#fff;font-family:var(--display);font-size:1.4rem;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.55)}
+.endlink:hover,.endlink:focus-visible{border-bottom-color:#fff}
+html.js main section[data-pg]:not(#einstieg){min-height:0}
+html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,100% 100%,0 100%)}
+@media (max-width:860px){.cubewrap{order:0;margin:26px auto 0}.endcta{padding:48px 0}}
+.logo small.lt3{font-size:.46rem;letter-spacing:.1em;color:var(--gold);margin-top:3px}
+@media (max-width:860px){.logo small.lt3{font-size:.4rem;letter-spacing:.02em}.nav{column-gap:8px}.nav>.pill{padding:9px 14px;font-size:.62rem;letter-spacing:.08em;margin-left:auto}}
+@media (max-width:380px){.logo{gap:7px;font-size:1.15rem}.logo svg{width:30px;height:30px}.nav{padding-left:10px;padding-right:8px}.nav>.pill{padding:8px 11px;font-size:.58rem}}
 </style>
 </head>
 <body>
@@ -376,13 +450,13 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
 </div></header>
 
 <main id="start">
-<div class="stack">
+<div class="stack" data-pg="start">
 <div class="hero">
   <div class="inner">
     <div class="kicker rv">Zürich · Schaffhausen · Thurgau · St. Gallen · Zug</div>
-    <h1 class="rv">Versicherung, Treuhand und Immobilien aus einer Hand</h1>
-    <p class="rv" style="--d:.15s">Persönliche Beratung für Privatpersonen und kleine Unternehmen. Drei Bereiche, die zusammengehören, bei einem Ansprechpartner.</p>
-    <div class="rv herobtn" style="--d:.25s"><a class="pill gold" href="#kontakt">Erstgespräch vereinbaren</a><a class="pill" href="#bereiche">Leistungen ansehen</a></div>
+    <h1 class="rv" aria-label="Wir kümmern uns um Ihre Steuererklärung, Ihre Versicherungen und Ihre Liegenschaft">Wir kümmern uns um Ihre <span class="rot" aria-hidden="true"><span id="rot">Steuererklärung</span></span></h1>
+    <p class="rv" style="--d:.15s">Rodrick Schäppi berät Privatpersonen und kleine Firmen in Zürich und Umgebung. Persönlich und zu Preisen, die Sie vorher kennen.</p>
+    <div class="rv herobtn" style="--d:.25s"><a class="pill gold" href="#kontakt">Erstgespräch vereinbaren</a><a class="pill" href="#einstieg">Leistungen ansehen</a></div>
   </div>
   <div class="cubewrap">
     <svg viewBox="-20 -20 440 480" role="img" aria-label="Würfel mit drei Flächen: Versicherung, Treuhand, Immobilien">
@@ -394,37 +468,22 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
 </div>
 </div>
 
-<section id="einstieg"><svg class="ring" data-drift="70" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="none" stroke="#7ea6ff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="ring" data-drift="70" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="none" stroke="#7ea6ff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="wrap" style="position:relative">
-  <div class="intro">
-    <p class="statement rv">Versicherungen, Steuern und Wohneigentum hängen zusammen. Wer alle drei kennt, sieht <em>Lücken und Sparmöglichkeiten</em>, die sonst niemandem auffallen.</p>
-    <p class="muted rv" style="--d:.15s">Sie haben bei uns einen einzigen Ansprechpartner. Sie kennen das Honorar, bevor der Auftrag beginnt, und Ihre Unterlagen bleiben vertraulich.</p>
-  </div>
-  <div class="stats">
-    <div class="rv"><b><span data-count="3">3</span></b><span>Bereiche bei einem Ansprechpartner</span></div>
-    <div class="rv" style="--d:.1s"><b><small>CHF</small><span data-count="69">69</span></b><span>Steuererklärung für Einzelpersonen</span></div>
-    <div class="rv" style="--d:.2s"><b><span data-count="30">30</span></b><span>Minuten kostenloses Erstgespräch</span></div>
-    <div class="rv" style="--d:.3s"><b><span data-count="1">1</span></b><span>Werktag bis zu unserer Antwort</span></div>
+<section id="einstieg" data-pg="start"><svg class="ring" data-drift="70" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="none" stroke="#7ea6ff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><svg class="ring" data-drift="70" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="none" stroke="#7ea6ff" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="wrap" style="position:relative">
+  <div class="ask">
+    <div><h2 class="rv">Was steht bei Ihnen an?</h2><p class="muted">Wählen Sie, was am ehesten passt.</p>
+      <div class="asklist" role="tablist" aria-label="Anliegen"><button type="button" role="tab" id="ask-t0" aria-controls="ask-p0" aria-selected="true">Die Steuererklärung ist fällig</button><button type="button" role="tab" id="ask-t1" aria-controls="ask-p1" aria-selected="false">Die Krankenkasse wird teurer</button><button type="button" role="tab" id="ask-t2" aria-controls="ask-p2" aria-selected="false">Neues Auto oder Motorrad</button><button type="button" role="tab" id="ask-t3" aria-controls="ask-p3" aria-selected="false">Haus oder Wohnung verkaufen</button><button type="button" role="tab" id="ask-t4" aria-controls="ask-p4" aria-selected="false">Eigene Firma gegründet</button></div></div>
+    <div class="askout"><div role="tabpanel" id="ask-p0" aria-labelledby="ask-t0"><div class="fig"><small>CHF</small>69</div><div class="sub">für Einzelpersonen, CHF 119 für Ehepaare und Familien</div><p class="txt">Sie bringen die Belege, wir füllen aus und reichen ein. Die Fristverlängerung beantragen wir für Sie.</p><a class="pill gold" href="#treuhand">Zur Steuererklärung</a></div><div role="tabpanel" id="ask-p1" aria-labelledby="ask-t1" hidden><div class="fig"><small>CHF</small>0</div><div class="sub">für den Policen-Check, 30 Minuten</div><p class="txt">Wir gehen Ihre Policen durch und zeigen, was doppelt versichert ist, was fehlt und wo Sie zu viel zahlen.</p><a class="pill gold" href="#versicherung">Zum Policen-Check</a></div><div role="tabpanel" id="ask-p2" aria-labelledby="ask-t2" hidden><div class="fig"><small>CHF</small>0</div><div class="sub">für den Vergleich der Offerten</div><p class="txt">Wir vergleichen die Angebote für Ihr Fahrzeug, auch bei Saisonbetrieb, Wechselschildern und Oldtimern.</p><a class="pill gold" href="#versicherung">Zur Versicherung</a></div><div role="tabpanel" id="ask-p3" aria-labelledby="ask-t3" hidden><div class="fig">2<small style="margin-left:.3em">%</small></div><div class="sub">Honorar, nur bei erfolgreichem Verkauf</div><p class="txt">Die Ersteinschätzung des Marktwerts kostet nichts. Danach begleiten wir Sie von der Bewertung bis zur Schlüsselübergabe.</p><a class="pill gold" href="#immobilien">Zum Immobilienverkauf</a></div><div role="tabpanel" id="ask-p4" aria-labelledby="ask-t4" hidden><div class="fig"><small>CHF</small>110</div><div class="sub">pro Stunde für Buchhaltung und Beratung</div><p class="txt">Wir führen die Buchhaltung und erstellen den Jahresabschluss. Die Steuererklärung für Selbständige gibt es ab CHF 350.</p><a class="pill gold" href="#treuhand">Zu Treuhand und Steuern</a></div></div>
   </div>
 </div></section>
 </div>
 
 
-<section id="bereiche" data-q><div class="wrap">
-  <div class="kicker rv">Angebot</div>
-  <h2 class="rv">Drei Bereiche,<br>ein Ansprechpartner</h2>
-  <div class="trio">
-    <a class="tile t1 rv" data-drift="46" href="#versicherung"><div class="n">01</div><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg><h3>Versicherung und Vorsorge</h3><p>30 Minuten kostenloses Gespräch, Policen-Check, Vorsorge</p><span class="go" aria-hidden="true">→</span></a>
-    <a class="tile t2 rv" style="--d:.12s" data-drift="-46" href="#treuhand"><div class="n">02</div><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><h3>Treuhand und Steuern</h3><p>Steuererklärung ab CHF 69, Buchhaltung für Kleinfirmen</p><span class="go" aria-hidden="true">→</span></a>
-    <a class="tile t3 rv" style="--d:.24s" data-drift="80" href="#immobilien"><div class="n">03</div><svg class="tic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10M10 20v-6h4v6"/></svg><h3>Immobilien</h3><p>Bewertung und Verkauf von Haus, Wohnung oder Ferienobjekt</p><span class="go" aria-hidden="true">→</span></a>
-  </div>
-</div></section>
-
-<section id="versicherung"><div class="wrap topic">
+<section id="versicherung" data-pg="versicherung"><div class="wrap topic">
   <div class="txt" data-slide="-90">
-    <div class="kicker rv">01 · Versicherung und Vorsorge</div>
+    <div class="kicker rv">Versicherung und Vorsorge</div>
     <h2 class="rv">Der Policen-Check</h2>
     <p class="rv">In einem kostenlosen Gespräch von 30 Minuten schauen wir Ihre Versicherungssituation gemeinsam an. Wir zeigen Ihnen, wo Sie doppelt, zu teuer oder gar nicht versichert sind, und holen auf Wunsch Vergleichsofferten ein.</p>
-    <ul class="list rv"><li>Privathaftpflicht und Hausrat</li><li>Krankenkasse und Zusatzversicherungen</li><li><a href="#fahrzeug">Auto- und Motorradversicherung</a></li><li>Rechtsschutz</li><li>Vorsorge Säule 3a</li><li>Lebens- und Erwerbsunfähigkeitsversicherung</li><li>Gebäudeversicherung für Eigentümer</li><li>Betriebsversicherungen für kleine Unternehmen</li></ul>
+    <ul class="list rv"><li>Privathaftpflicht und Hausrat</li><li>Krankenkasse und Zusatzversicherungen</li><li>Auto- und Motorradversicherung</li><li>Rechtsschutz</li><li>Vorsorge Säule 3a</li><li>Lebens- und Erwerbsunfähigkeitsversicherung</li><li>Gebäudeversicherung für Eigentümer</li><li>Betriebsversicherungen für kleine Unternehmen</li></ul>
 
     <h3 class="sub rv">So läuft es ab</h3>
     <ol class="steps rv"><li><b>Termin vereinbaren</b><span>Per Formular, Telefon oder WhatsApp. Wir melden uns innert eines Werktags.</span></li><li><b>Gespräch, 30 Minuten, kostenlos</b><span>Wir gehen Ihre Policen gemeinsam durch und klären, was Ihnen wichtig ist.</span></li><li><b>Auswertung</b><span>Sie erhalten eine Übersicht: Lücken, doppelte Deckungen und Sparmöglichkeiten.</span></li><li><b>Umsetzung auf Wunsch</b><span>Wir holen Offerten ein und bereiten Anträge und Kündigungen vor. Sie entscheiden, was geändert wird.</span></li></ol>
@@ -447,26 +506,9 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
 </g></svg></figure>
 </div></section>
 
-<section id="fahrzeug"><div class="wrap">
-  <div class="kicker rv">Auto und Motorrad</div>
-  <h2 class="rv">Fahrzeug&shy;versicherung im Vergleich</h2>
-  <p class="rv fz-lead">Ob neues Auto, Motorrad für die Saison oder eine Police, die seit Jahren unverändert läuft: Wir vergleichen die Angebote für Sie und zeigen Ihnen, welche Deckung zu Ihrem Fahrzeug passt.</p>
-  <div class="two fz">
-    <div>
-      <h3 class="sub rv">Dabei helfen wir</h3>
-      <ul class="list rv"><li>Haftpflicht, Teilkasko und Vollkasko</li><li>Motorrad und Roller, auch mit Saisonbetrieb</li><li>Wechselschilder und Zweitfahrzeuge</li><li>Fahrzeugwechsel und Neuzulassung</li><li>Oldtimer und Liebhaberfahrzeuge</li></ul>
-    </div>
-    <div>
-      <h3 class="sub rv">Das bringen Sie mit</h3>
-      <ul class="check rv"><li><label><input type="checkbox"><span>Fahrzeugausweis</span></label></li><li><label><input type="checkbox"><span>Aktuelle Police</span></label></li><li><label><input type="checkbox"><span>Ablaufdatum des Vertrags</span></label></li></ul>
-      <a class="pill gold rv" href="#kontakt" data-thema="Auto- und Motorradversicherung" style="margin-top:28px">Offerten vergleichen lassen</a>
-    </div>
-  </div>
-</div></section>
-
-<section id="treuhand" data-q><div class="wrap topic rev">
+<section id="treuhand" data-pg="treuhand" data-q><div class="wrap topic rev">
   <div class="txt">
-    <div class="kicker rv">02 · Treuhand und Steuern</div>
+    <div class="kicker rv">Treuhand und Steuern</div>
     <h2 class="rv">Die Steuererklärung</h2>
     <p class="rv">Sie bringen die Belege, wir erledigen den Rest. Die Fristverlängerung beantragen wir für Sie. Für Kleinfirmen übernehmen wir auch Buchhaltung und Jahresabschluss.</p>
     <div class="price rv"><div><b><small>CHF</small><span data-count="69">69</span></b><span>Einzelperson</span></div><div><b><small>CHF</small><span data-count="119">119</span></b><span>Ehepaar oder Familie</span></div></div>
@@ -489,7 +531,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
 </g></svg></figure>
 </div></section>
 
-<section id="immobilien"><div class="wrap">
+<section id="immobilien" data-pg="immobilien"><div class="wrap">
   <figure class="wide clip" data-grow><svg viewBox="0 0 1260 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Zeichnung: Häuserzeile mit Schlüssel"><rect width="1260" height="540" fill="#1d2126"/><g fill="none" stroke="#7ea6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M40 400 L210 190 L300 290 L430 130 L600 330 L700 240 L860 400" opacity=".3"/>
 <path d="M120 400 H1140" opacity=".6"/>
@@ -501,7 +543,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
 <g opacity=".45"><path d="M150 120 h14 M157 113 v14 M560 110 h14 M567 103 v14 M940 150 h14 M947 143 v14 M1100 120 h12 M1106 114 v12 M330 470 h12 M336 464 v12 M860 480 h14 M867 473 v14"/></g>
 </g></svg></figure>
   <div class="sliderhead">
-    <div><div class="kicker rv">03 · Immobilien</div><h2 class="rv">Der Verkauf in fünf Schritten</h2></div>
+    <div><div class="kicker rv">Immobilien</div><h2 class="rv">Der Verkauf in fünf Schritten</h2></div>
     <div class="arrows"><button type="button" id="prev" aria-label="Vorheriger Schritt">←</button><button type="button" id="next" aria-label="Nächster Schritt">→</button></div>
   </div>
   <div class="slider" id="slider" tabindex="0" aria-label="Fünf Schritte des Immobilienverkaufs">
@@ -522,7 +564,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
   </div>
 </div></section>
 
-<section id="preise" data-q><div class="wrap cols">
+<section id="preise" data-pg="preise" data-q><div class="wrap cols">
   <div>
     <div class="kicker rv">Honorar</div>
     <h2 class="rv">Preise</h2>
@@ -548,11 +590,11 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
     <h2 class="rv" style="margin-bottom:34px">Fragen</h2>
     <details><summary>Was kostet die Versicherungsberatung?</summary><p>Der Policen-Check ist kostenlos. Schliessen Sie über uns eine Versicherung ab, erhalten wir vom Versicherer eine Courtage, deren Höhe wir Ihnen offenlegen.</p></details>
     <details><summary>Was kostet der Hausverkauf ohne Käufer?</summary><p>Beim Komplettverkauf nichts. Das Honorar wird erst mit dem beurkundeten Kaufvertrag fällig.</p></details>
-    <details><summary>In welchen Kantonen arbeiten Sie?</summary><p>Wir sind in den Kantonen Zürich, Schaffhausen, Thurgau, St. Gallen und Zug tätig. Ferienobjekte in Graubünden betreuen wir auf Anfrage.</p></details>
+    <details><summary>In welchen Kantonen arbeiten Sie?</summary><p>Wir sind in den Kantonen Zürich, Schaffhausen, Thurgau, St. Gallen und Zug tätig.</p></details>
   </div>
 </div></section>
 
-<section id="dokumente" data-q><div class="wrap cols">
+<section id="dokumente" data-pg="dokumente" data-q><div class="wrap cols">
   <div>
     <div class="kicker rv">Dokumente</div>
     <h2 class="rv">Auswählen und online unterschreiben</h2>
@@ -636,7 +678,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
   </form>
 </div></section>
 
-<section id="kontakt"><div class="wrap cols">
+<section id="kontakt" data-pg="kontakt"><div class="wrap cols">
   <div>
     <div class="kicker rv">Kontakt</div>
     <h2 class="rv">Erstgespräch vereinbaren</h2>
@@ -644,7 +686,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
     <dl class="rv">
       <dt>Telefon</dt><dd><a href="tel:+41765126648">076 512 66 48</a></dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/41765126648?text=Guten%20Tag%20Herr%20Sch%C3%A4ppi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">Nachricht schreiben</a></dd>
-      <dt>E-Mail</dt><dd><a href="mailto:online@glattbroker.ch">online@glattbroker.ch</a></dd>
+      <dt>E-Mail</dt><dd><a href="mailto:schaeppi.finanz@gmail.com">schaeppi.finanz@gmail.com</a></dd>
       <dt>Adresse</dt><dd>Staubstrasse 15, 8038 Zürich-Wollishofen</dd>
       <dt>Zeiten</dt><dd>Montag bis Freitag, 9 bis 17 Uhr</dd>
     </dl>
@@ -666,7 +708,7 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
     </label>
     <div id="immofelder" hidden>
       <div class="row">
-        <label for="f-art">Objektart<select id="f-art" name="art"><option>Einfamilienhaus</option><option>Eigentumswohnung</option><option>Ferienobjekt</option><option>Mehrfamilienhaus</option><option>Bauland</option></select></label>
+        <label for="f-art">Objektart<select id="f-art" name="art"><option>Einfamilienhaus</option><option>Eigentumswohnung</option><option>Mehrfamilienhaus</option><option>Bauland</option></select></label>
         <label for="f-plz">PLZ und Ort<input id="f-plz" name="plz" autocomplete="postal-code"></label>
       </div>
     </div>
@@ -676,10 +718,14 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
   </form>
 </div></section>
 
-<div class="wrap cols legal" id="rechtliches">
+<div class="endcta"><div class="wrap">
+  <div><h2>Erstgespräch vereinbaren</h2><p>30 Minuten, kostenlos. Wir melden uns innert eines Werktags.</p></div>
+  <div class="endacts"><a class="pill" href="#kontakt">Termin anfragen</a><a class="endlink" href="tel:+41765126648">076 512 66 48</a><a class="endlink" href="https://wa.me/41765126648?text=Guten%20Tag%20Herr%20Sch%C3%A4ppi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">WhatsApp</a></div>
+</div></div>
+<div class="wrap cols legal" id="rechtliches" data-pg="rechtliches">
   <div>
     <h3>Impressum</h3>
-    <p>Schäppi Finanz &amp; Immobilien<br>Inhaber und Geschäftsführer: Rodrick Schäppi<br>Staubstrasse 15, 8038 Zürich-Wollishofen<br>076 512 66 48 · <a href="mailto:online@glattbroker.ch">online@glattbroker.ch</a></p>
+    <p>Schäppi Finanz &amp; Immobilien<br>Inhaber und Geschäftsführer: Rodrick Schäppi<br>Staubstrasse 15, 8038 Zürich-Wollishofen<br>076 512 66 48 · <a href="mailto:schaeppi.finanz@gmail.com">schaeppi.finanz@gmail.com</a></p>
   </div>
   <div>
     <h3>Datenschutz</h3>
@@ -793,6 +839,33 @@ h3,summary,.pick strong{font-weight:600;letter-spacing:-.01em}
     n.hidden=false;
     n.textContent=msg||'Vorschau: Das Formular ist noch nicht verbunden. Die Anfrage (Erstkontakt per '+weg+') wurde nicht gesendet.';
   });
+})();
+</script>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.asklist [role=tab]'));
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
+  });});
+  var el=document.getElementById('rot'), w=['Steuererklärung','Krankenkasse','Autoversicherung','Liegenschaft','Buchhaltung'], i=0;
+  if(el && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){ el.classList.add('out'); setTimeout(function(){ i=(i+1)%w.length; el.textContent=w[i]; el.classList.remove('out'); },360); },2600);
+  }
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  function go(first){
+    var id=(location.hash||'#start').slice(1), el=document.getElementById(id)||document.getElementById('start');
+    var blk=el.closest('[data-pg]'), page=blk?blk.getAttribute('data-pg'):'start';
+    root.setAttribute('data-page',page);
+    links.forEach(function(a){ if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if(blk && el!==blk && page==='start' && id!=='start') el.scrollIntoView(); else if(blk && el!==blk && el.id!=='start') el.scrollIntoView(); else scrollTo(0,0);
+    dispatchEvent(new Event('scroll')); dispatchEvent(new Event('resize'));
+  }
+  addEventListener('hashchange',function(){go()}); go(true);
 })();
 </script>
 </body>
