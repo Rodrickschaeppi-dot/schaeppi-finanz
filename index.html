@@ -581,6 +581,8 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
       <tr><td>Buchhaltung und Beratung</td><td class="p">CHF 110 pro Stunde</td></tr>
       <tr class="grp"><td colspan="2">Immobilien</td></tr>
       <tr><td>Ersteinschätzung Marktwert</td><td class="p">kostenlos</td></tr>
+      <tr><td>Bewertungsbericht Einfamilienhaus oder Eigentumswohnung</td><td class="p">CHF 900</td></tr>
+      <tr><td>Bewertungsbericht Mehrfamilienhaus oder Gewerbe</td><td class="p">ab CHF 1'500</td></tr>
       <tr><td>Begleitung Privatverkauf</td><td class="p">ab CHF 4'900</td></tr>
       <tr><td>Verkauf komplett, nur bei Erfolg</td><td class="p">2 % des Verkaufspreises</td></tr>
     </table></div>
@@ -590,6 +592,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
     <h2 class="rv" style="margin-bottom:34px">Fragen</h2>
     <details><summary>Was kostet die Versicherungsberatung?</summary><p>Der Policen-Check ist kostenlos. Schliessen Sie über uns eine Versicherung ab, erhalten wir vom Versicherer eine Courtage, deren Höhe wir Ihnen offenlegen.</p></details>
     <details><summary>Was kostet der Hausverkauf ohne Käufer?</summary><p>Beim Komplettverkauf nichts. Das Honorar wird erst mit dem beurkundeten Kaufvertrag fällig.</p></details>
+    <details><summary>Was kostet eine Immobilienbewertung?</summary><p>Die Ersteinschätzung vor einem Verkauf ist kostenlos. Ein schriftlicher Bewertungsbericht, etwa für eine Erbteilung oder Scheidung, kostet CHF 900. Verkaufen Sie die Liegenschaft später über uns, rechnen wir diesen Betrag an das Honorar an.</p></details>
     <details><summary>In welchen Kantonen arbeiten Sie?</summary><p>Wir sind in den Kantonen Zürich, Schaffhausen, Thurgau, St. Gallen und Zug tätig.</p></details>
   </div>
 </div></section>
@@ -604,13 +607,11 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
         <label class="pick" for="d-vag"><input type="checkbox" id="d-vag" value="Kundeninformation nach Art. 45 VAG" checked><span><strong>Kundeninformation nach Art. 45 VAG</strong><em>Wer wir sind, wie wir vergütet werden und wer haftet</em></span></label>
         <details><summary>Dokument lesen</summary><div class="doctext">
 <h4>1. Vermittler</h4><p>Schäppi Finanz &amp; Immobilien, Inhaber und Geschäftsführer Rodrick Schäppi, Staubstrasse 15, 8038 Zürich-Wollishofen.</p>
-<h4>2. Status</h4><p><span class="ph">Status als Versicherungsvermittler und FINMA-Registernummer nach der Registrierung ergänzen</span></p>
-<h4>3. Angebotene Versicherungen</h4><p>Beratung und Vermittlung in den Bereichen Haftpflicht, Hausrat, Motorfahrzeug, Rechtsschutz, Krankenzusatz, Gebäude, Leben und Vorsorge sowie Betriebsversicherungen.</p>
-<h4>4. Vergütung</h4><p>Für vermittelte Verträge erhalten wir vom Versicherer eine Courtage, die in der Prämie enthalten ist. Art und Höhe legen wir Ihnen vor Vertragsabschluss offen.</p>
-<h4>5. Aus- und Weiterbildung</h4><p><span class="ph">Ausbildungsnachweis ergänzen</span></p>
-<h4>6. Haftung</h4><p>Für Nachlässigkeit, Fehler oder unrichtige Auskünfte im Zusammenhang mit der Vermittlungstätigkeit haftet Rodrick Schäppi. Es besteht eine Berufshaftpflichtversicherung bei <span class="ph">Versicherer ergänzen</span>.</p>
-<h4>7. Personendaten</h4><p>Ihre Daten werden zur Analyse, zur Einholung von Offerten und zur Betreuung der Verträge bearbeitet und dafür an Versicherer weitergegeben. Sie werden so lange aufbewahrt, wie es der Auftrag und die gesetzlichen Fristen verlangen.</p>
-<h4>8. Ombudsstelle</h4><p>Bei Streitigkeiten können Sie sich an die Ombudsstelle wenden: <span class="ph">Ombudsstelle ergänzen</span>.</p></div></details>
+<h4>2. Angebotene Versicherungen</h4><p>Beratung und Vermittlung in den Bereichen Haftpflicht, Hausrat, Motorfahrzeug, Rechtsschutz, Krankenzusatz, Gebäude, Leben und Vorsorge sowie Betriebsversicherungen.</p>
+<h4>3. Vergütung</h4><p>Für vermittelte Verträge erhalten wir vom Versicherer eine Courtage, die in der Prämie enthalten ist. Art und Höhe legen wir Ihnen vor Vertragsabschluss offen.</p>
+<h4>4. Haftung</h4><p>Für Nachlässigkeit, Fehler oder unrichtige Auskünfte im Zusammenhang mit der Vermittlungstätigkeit haftet Rodrick Schäppi.</p>
+<h4>5. Personendaten</h4><p>Ihre Daten werden zur Analyse, zur Einholung von Offerten und zur Betreuung der Verträge bearbeitet und dafür an Versicherer weitergegeben. Sie werden so lange aufbewahrt, wie es der Auftrag und die gesetzlichen Fristen verlangen.</p>
+</div></details>
       </div>
       <div class="doc">
         <label class="pick" for="d-agb"><input type="checkbox" id="d-agb" value="Allgemeine Geschäftsbedingungen" checked><span><strong>Allgemeine Geschäftsbedingungen</strong><em>Gelten für alle Aufträge</em></span></label>
@@ -653,7 +654,6 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
 <h4>6. Entscheid</h4><p>Über Preis und Käufer entscheiden allein Sie. Den Kaufvertrag unterschreiben Sie selbst beim Notar.</p></div></details>
       </div>
       </div>
-    <p class="muted" style="font-size:.85rem;margin-top:18px">Entwürfe. Die markierten Stellen werden vor der Veröffentlichung ergänzt.</p>
   </div>
   <form id="signform" class="signbox" novalidate>
     <h3>Ihre Angaben</h3>
