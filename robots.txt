@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schaeppi-finanz.ch/sitemap.xml
