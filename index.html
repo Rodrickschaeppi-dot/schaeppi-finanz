@@ -24,7 +24,7 @@
   "image": "https://schaeppi-finanz.ch/hauptlogo.png",
   "description": "Versicherungsberatung, Steuererklärungen, Treuhand und Immobilien für Privatpersonen und kleine Firmen in Zürich und Umgebung.",
   "telephone": "+41765126648",
-  "email": "schaeppi.finanz@gmail.com",
+  "email": "info@schaeppi-finanz.ch",
   "founder": {
     "@type": "Person",
     "name": "Rodrick Schäppi"
@@ -431,7 +431,7 @@ h3{font-weight:500}
 .askout .fig{font-family:var(--display);font-weight:500;font-size:clamp(4rem,10vw,7.5rem);line-height:.95;letter-spacing:-.03em;font-variant-numeric:lining-nums}
 .askout .fig small{font-family:var(--body);font-size:.2em;letter-spacing:.08em;color:var(--gold);margin-right:.5em;font-weight:500}
 .askout .sub{color:var(--gold);font-size:1rem;margin:14px 0 26px}
-.askout p.txt{font-size:1.1rem;max-width:40ch;margin:0}.askout .pill{margin-top:32px}
+.askout .fig.free{font-size:clamp(3rem,7vw,5.2rem)}.askout p.txt{font-size:1.1rem;max-width:40ch;margin:0}.askout .pill{margin-top:32px}
 .askout [role=tabpanel]{animation:askin .45s ease both}
 @keyframes askin{from{opacity:.0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #person{padding:110px 0 40px}
@@ -513,7 +513,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
   <div class="ask">
     <div><h2 class="rv">Was steht bei Ihnen an?</h2><p class="muted">Wählen Sie, was am ehesten passt.</p>
       <div class="asklist" role="tablist" aria-label="Anliegen"><button type="button" role="tab" id="ask-t0" aria-controls="ask-p0" aria-selected="true">Die Steuererklärung ist fällig</button><button type="button" role="tab" id="ask-t1" aria-controls="ask-p1" aria-selected="false">Die Krankenkasse wird teurer</button><button type="button" role="tab" id="ask-t2" aria-controls="ask-p2" aria-selected="false">Neues Auto oder Motorrad</button><button type="button" role="tab" id="ask-t3" aria-controls="ask-p3" aria-selected="false">Haus oder Wohnung verkaufen</button><button type="button" role="tab" id="ask-t4" aria-controls="ask-p4" aria-selected="false">Eigene Firma gegründet</button></div></div>
-    <div class="askout"><div role="tabpanel" id="ask-p0" aria-labelledby="ask-t0"><div class="fig"><small>CHF</small>69</div><div class="sub">für Einzelpersonen, CHF 119 für Ehepaare und Familien</div><p class="txt">Sie bringen die Belege, wir füllen aus und reichen ein. Die Fristverlängerung beantragen wir für Sie.</p><a class="pill gold" href="#treuhand">Zur Steuererklärung</a></div><div role="tabpanel" id="ask-p1" aria-labelledby="ask-t1" hidden><div class="fig"><small>CHF</small>0</div><div class="sub">für den Policen-Check, 30 Minuten</div><p class="txt">Wir gehen Ihre Policen durch und zeigen, was doppelt versichert ist, was fehlt und wo Sie zu viel zahlen.</p><a class="pill gold" href="#versicherung">Zum Policen-Check</a></div><div role="tabpanel" id="ask-p2" aria-labelledby="ask-t2" hidden><div class="fig"><small>CHF</small>0</div><div class="sub">für den Vergleich der Offerten</div><p class="txt">Wir vergleichen die Angebote für Ihr Fahrzeug, auch bei Saisonbetrieb, Wechselschildern und Oldtimern.</p><a class="pill gold" href="#versicherung">Zur Versicherung</a></div><div role="tabpanel" id="ask-p3" aria-labelledby="ask-t3" hidden><div class="fig">2<small style="margin-left:.3em">%</small></div><div class="sub">Honorar, nur bei erfolgreichem Verkauf</div><p class="txt">Die Ersteinschätzung des Marktwerts kostet nichts. Danach begleiten wir Sie von der Bewertung bis zur Schlüsselübergabe.</p><a class="pill gold" href="#immobilien">Zum Immobilienverkauf</a></div><div role="tabpanel" id="ask-p4" aria-labelledby="ask-t4" hidden><div class="fig"><small>CHF</small>110</div><div class="sub">pro Stunde für Buchhaltung und Beratung</div><p class="txt">Wir führen die Buchhaltung und erstellen den Jahresabschluss. Die Steuererklärung für Selbständige gibt es ab CHF 350.</p><a class="pill gold" href="#treuhand">Zu Treuhand und Steuern</a></div></div>
+    <div class="askout"><div role="tabpanel" id="ask-p0" aria-labelledby="ask-t0"><div class="fig"><small>CHF</small>69</div><div class="sub">für Einzelpersonen, CHF 119 für Ehepaare und Familien</div><p class="txt">Sie bringen die Belege, wir füllen aus und reichen ein. Die Fristverlängerung beantragen wir für Sie.</p><a class="pill gold" href="#treuhand">Zur Steuererklärung</a></div><div role="tabpanel" id="ask-p1" aria-labelledby="ask-t1" hidden><div class="fig free">Kostenlos</div><div class="sub">Policen-Check, 30 Minuten</div><p class="txt">Wir gehen Ihre Policen durch und zeigen, was doppelt versichert ist, was fehlt und wo Sie zu viel zahlen.</p><a class="pill gold" href="#versicherung">Zum Policen-Check</a></div><div role="tabpanel" id="ask-p2" aria-labelledby="ask-t2" hidden><div class="fig free">Kostenlos</div><div class="sub">Vergleich der Offerten</div><p class="txt">Wir vergleichen die Angebote für Ihr Fahrzeug, auch bei Saisonbetrieb, Wechselschildern und Oldtimern.</p><a class="pill gold" href="#versicherung">Zur Versicherung</a></div><div role="tabpanel" id="ask-p3" aria-labelledby="ask-t3" hidden><div class="fig">2<small style="margin-left:.3em">%</small></div><div class="sub">Honorar, nur bei erfolgreichem Verkauf</div><p class="txt">Die Ersteinschätzung des Marktwerts kostet nichts. Danach begleiten wir Sie von der Bewertung bis zur Schlüsselübergabe.</p><a class="pill gold" href="#immobilien">Zum Immobilienverkauf</a></div><div role="tabpanel" id="ask-p4" aria-labelledby="ask-t4" hidden><div class="fig"><small>CHF</small>110</div><div class="sub">pro Stunde für Buchhaltung und Beratung</div><p class="txt">Wir führen die Buchhaltung und erstellen den Jahresabschluss. Die Steuererklärung für Selbständige gibt es ab CHF 350.</p><a class="pill gold" href="#treuhand">Zu Treuhand und Steuern</a></div></div>
   </div>
 </div></section>
 </div>
@@ -530,7 +530,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
     <ol class="steps rv"><li><b>Termin vereinbaren</b><span>Per Formular, Telefon oder WhatsApp. Wir melden uns innert eines Werktags.</span></li><li><b>Gespräch, 30 Minuten, kostenlos</b><span>Wir gehen Ihre Policen gemeinsam durch und klären, was Ihnen wichtig ist.</span></li><li><b>Auswertung</b><span>Sie erhalten eine Übersicht: Lücken, doppelte Deckungen und Sparmöglichkeiten.</span></li><li><b>Umsetzung auf Wunsch</b><span>Wir holen Offerten ein und bereiten Anträge und Kündigungen vor. Sie entscheiden, was geändert wird.</span></li></ol>
     <h3 class="sub rv">Das bringen Sie mit</h3>
     <ul class="check rv"><li><label><input type="checkbox"><span>Aktuelle Policen</span></label></li><li><label><input type="checkbox"><span>Krankenkassenpolice</span></label></li><li><label><input type="checkbox"><span>Pensionskassenausweis</span></label></li><li><label><input type="checkbox"><span>Auszug Säule 3a</span></label></li><li><label><input type="checkbox"><span>Fahrzeugausweis</span></label></li></ul>
-    <div class="price rv"><div><b><span data-count="30">30</span><small style="margin:0 0 0 .3em">Min.</small></b><span>kostenloses Gespräch zu Ihren Versicherungen</span></div><div><b><small>CHF</small><span data-count="0">0</span></b><span>kostet der Policen-Check</span></div></div>
+    <div class="price rv"><div><b><span data-count="30">30</span><small style="margin:0 0 0 .3em">Min.</small></b><span>kostenloses Gespräch zu Ihren Versicherungen</span></div><div><b>Kostenlos</b><span>Policen-Check</span></div></div>
     <a class="pill gold rv" href="#kontakt">Kostenloses Gespräch vereinbaren</a>
   </div>
   <figure class="pic clip" data-slide="90"><img src="bilder/foto-versicherung.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="Ein Vertrag wird am Tisch unterschrieben"></figure>
@@ -565,7 +565,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
     <div class="slide"><div class="n">05</div><h3>Notar und Übergabe</h3><p>Kaufvertrag, Beurkundung, Zahlung und Übergabeprotokoll.</p></div>
   </div>
   <div class="sprog"><span id="scount" aria-live="polite">01 / 05</span><div class="strack"><i id="sbar"></i><div id="sdots"><button type="button" aria-label="Schritt 1"></button><button type="button" aria-label="Schritt 2"></button><button type="button" aria-label="Schritt 3"></button><button type="button" aria-label="Schritt 4"></button><button type="button" aria-label="Schritt 5"></button></div></div></div>
-  <div class="price rv" style="margin-top:50px"><div><b><span data-count="2">2</span><small style="margin:0 0 0 .2em">%</small></b><span>Honorar, nur bei erfolgreichem Verkauf</span></div><div><b><small>CHF</small><span data-count="0">0</span></b><span>für die Ersteinschätzung</span></div></div>
+  <div class="price rv" style="margin-top:50px"><div><b><span data-count="2">2</span><small style="margin:0 0 0 .2em">%</small></b><span>Honorar, nur bei erfolgreichem Verkauf</span></div><div><b>Kostenlos</b><span>Ersteinschätzung</span></div></div>
 
   <div class="two">
     <div><h3 class="sub rv" style="margin-top:0">Unterlagen für den Verkauf</h3>
@@ -697,7 +697,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
     <dl class="rv">
       <dt>Telefon</dt><dd><a href="tel:+41765126648">076 512 66 48</a></dd>
       <dt>WhatsApp</dt><dd><a href="https://wa.me/41765126648?text=Guten%20Tag%20Herr%20Sch%C3%A4ppi%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Erstgespr%C3%A4ch." target="_blank" rel="noopener">Nachricht schreiben</a></dd>
-      <dt>E-Mail</dt><dd><a href="mailto:schaeppi.finanz@gmail.com">schaeppi.finanz@gmail.com</a></dd>
+      <dt>E-Mail</dt><dd><a href="mailto:info@schaeppi-finanz.ch">info@schaeppi-finanz.ch</a></dd>
       <dt>Adresse</dt><dd>Staubstrasse 15, 8038 Zürich-Wollishofen</dd>
       <dt>Zeiten</dt><dd>Montag bis Freitag, 9 bis 17 Uhr</dd>
     </dl>
@@ -737,7 +737,7 @@ html.js #einstieg{padding-bottom:150px;clip-path:polygon(0 80px,120px 0,100% 0,1
 <div class="wrap cols legal" id="rechtliches" data-pg="rechtliches">
   <div>
     <h3>Impressum</h3>
-    <p>Schäppi Finanz &amp; Immobilien<br>Inhaber und Geschäftsführer: Rodrick Schäppi<br>Staubstrasse 15, 8038 Zürich-Wollishofen<br>076 512 66 48 · <a href="mailto:schaeppi.finanz@gmail.com">schaeppi.finanz@gmail.com</a></p>
+    <p>Schäppi Finanz &amp; Immobilien<br>Inhaber und Geschäftsführer: Rodrick Schäppi<br>Staubstrasse 15, 8038 Zürich-Wollishofen<br>076 512 66 48 · <a href="mailto:info@schaeppi-finanz.ch">info@schaeppi-finanz.ch</a></p>
   </div>
   <div>
     <h3>Datenschutz</h3>
